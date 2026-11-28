@@ -1,0 +1,12 @@
+{
+  "name": "alight-motion-premium-xchilmii",
+  "version": "3.0.0",
+  "description": "ALIGHT MOTION PREMIUM by xchilmii importantes - Nexa API Integrated",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
