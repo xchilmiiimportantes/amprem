@@ -1,1 +1,981 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ALIGHT MOTION PREMIUM by xchilmii importantes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #09090d;
+            --card-bg: rgba(20, 20, 28, 0.78);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --accent-pink: #ff4d8d;
+            --accent-purple: #8b5cf6;
+            --accent-mint: #7ef2bd;
+            --accent-mint-hover: #65e3aa;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+        }
 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .ambient-glow {
+            position: fixed;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120%;
+            height: 360px;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 77, 141, 0.28), transparent 60%),
+                        radial-gradient(circle at 75% 40%, rgba(139, 92, 246, 0.25), transparent 60%);
+            filter: blur(45px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 460px;
+            padding: 16px 16px 105px 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .logo-box {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #9b6dff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(255, 77, 141, 0.35);
+            flex-shrink: 0;
+        }
+
+        .brand-info { min-width: 0; }
+
+        .brand-title {
+            font-size: 14.5px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            line-height: 1.2;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent-mint);
+            margin-top: 2px;
+            letter-spacing: 0.2px;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 4px;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #cbd5e1;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--card-border);
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .icon-btn:active { transform: scale(0.94); }
+
+        .notif-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff7eb3, #ff4d8d);
+            color: #fff;
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(255, 77, 141, 0.4);
+        }
+
+        .ticker-bar {
+            background: rgba(18, 18, 25, 0.75);
+            border: 1px solid var(--card-border);
+            border-radius: 99px;
+            padding: 8px 14px;
+            overflow: hidden;
+            margin-bottom: 14px;
+            backdrop-filter: blur(12px);
+        }
+
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 18s linear infinite;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #cbd5e1;
+        }
+
+        .ticker-track span { margin: 0 10px; }
+        .ticker-star { color: var(--accent-pink); }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 8px 14px;
+            margin-bottom: 14px;
+            font-size: 12px;
+        }
+
+        .status-live {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent-mint);
+            font-weight: 600;
+        }
+
+        .dot-pulse {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-mint);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-mint);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.85); }
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .step-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 12px 8px;
+            text-align: center;
+            transition: all 0.25s ease;
+            backdrop-filter: blur(14px);
+        }
+
+        .step-card.active {
+            background: linear-gradient(145deg, rgba(255, 77, 141, 0.25), rgba(139, 92, 246, 0.15));
+            border-color: rgba(255, 115, 165, 0.55);
+            box-shadow: 0 6px 20px rgba(255, 77, 141, 0.15);
+        }
+
+        .step-label {
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .step-card.active .step-label { color: #ffb3cf; }
+
+        .step-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 22px;
+            padding: 18px;
+            margin-bottom: 16px;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .card-header-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 10px 14px;
+            border-radius: 14px;
+            margin-bottom: 14px;
+        }
+
+        .num-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.09);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .card-title { font-size: 16px; font-weight: 700; }
+
+        .card-desc {
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.5;
+            margin-bottom: 14px;
+        }
+
+        .input-label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+        }
+
+        .pink-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-pink);
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: rgba(10, 10, 15, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 4px 12px;
+            margin-bottom: 14px;
+            transition: border-color 0.2s;
+        }
+
+        .input-wrapper:focus-within { border-color: var(--accent-mint); }
+
+        .input-icon {
+            color: var(--text-muted);
+            margin-right: 10px;
+            display: flex;
+        }
+
+        .form-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #fff;
+            font-size: 14px;
+            padding: 11px 0;
+        }
+
+        .form-input::placeholder { color: #64748b; }
+
+        .paste-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #e2e8f0;
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .paste-btn:active { background: rgba(255, 255, 255, 0.16); }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            border: none;
+            background: var(--accent-mint);
+            color: #06281e;
+            font-size: 14.5px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(126, 242, 189, 0.25);
+            transition: 0.2s;
+        }
+
+        .btn-primary:hover { background: var(--accent-mint-hover); }
+        .btn-primary:active { transform: scale(0.98); }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+            font-size: 14.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-secondary.ready {
+            background: linear-gradient(135deg, #ff4d8d, #8b5cf6);
+            border: none;
+            box-shadow: 0 6px 20px rgba(255, 77, 141, 0.3);
+        }
+
+        .vip-result-card {
+            display: none;
+            background: linear-gradient(145deg, rgba(126, 242, 189, 0.15), rgba(139, 92, 246, 0.18));
+            border: 1px solid rgba(126, 242, 189, 0.45);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .vip-result-card.show { display: block; animation: fadeIn 0.35s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .terminal-card {
+            background: #0d0e14;
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .mac-dots { display: flex; align-items: center; gap: 6px; }
+        .mac-dot { width: 10px; height: 10px; border-radius: 50%; }
+        .dot-red { background: #ff5f56; }
+        .dot-gray { background: #3f3f46; }
+        .dot-green { background: #27c93f; }
+
+        .term-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #cbd5e1;
+            margin-left: 8px;
+        }
+
+        .term-actions { display: flex; gap: 8px; }
+
+        .term-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            border: none;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .terminal-body {
+            padding: 12px 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            line-height: 1.6;
+            color: #94a3b8;
+            max-height: 155px;
+            overflow-y: auto;
+        }
+
+        .log-ok { color: var(--accent-mint); }
+        .log-warn { color: #fbbf24; }
+        .log-pink { color: var(--accent-pink); }
+
+        .scroll-top-btn {
+            position: fixed;
+            right: 18px;
+            bottom: 88px;
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: rgba(30, 30, 42, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 20;
+            backdrop-filter: blur(10px);
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 24px);
+            max-width: 440px;
+            background: rgba(18, 18, 25, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 6px;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            backdrop-filter: blur(20px);
+            z-index: 30;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 7px 2px;
+            border-radius: 18px;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: 600;
+            gap: 4px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(180deg, rgba(255, 77, 141, 0.25), rgba(139, 92, 246, 0.12));
+            border: 1px solid rgba(255, 115, 165, 0.35);
+            color: #fff;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: #181822;
+            border: 1px solid var(--accent-mint);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 100;
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .toast.show { transform: translateX(-50%) translateY(0); }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(8px);
+            z-index: 90;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.show { display: flex; }
+
+        .modal-box {
+            background: #14141c;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 20px;
+            padding: 20px;
+            max-width: 400px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-glow"></div>
+    <div id="toast" class="toast">Notifikasi</div>
+
+    <div id="infoModal" class="modal-overlay" onclick="closeModal()">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <h3 id="modalTitle" style="font-size:16px;margin-bottom:8px;color:#7ef2bd;">Panduan Aktivasi</h3>
+            <p id="modalContent" style="font-size:13px;color:#cbd5e1;line-height:1.6;margin-bottom:16px;"></p>
+            <button class="btn-primary" onclick="closeModal()">Tutup</button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <header class="header">
+            <div class="brand-group">
+                <div class="logo-box">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                </div>
+                <div class="brand-info">
+                    <div class="brand-title">ALIGHT MOTION PREMIUM</div>
+                    <div class="brand-sub">by xchilmii importantes</div>
+                    <div class="badge-pill">PREMIUM PANEL • 24/7</div>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button class="icon-btn" onclick="openModal('Live Support', 'Layanan otomatis ALIGHT MOTION PREMIUM by xchilmii importantes aktif 24/7 di Vercel, Termux, dan Panel.')" title="Pesan">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                </button>
+                <div class="notif-badge">1</div>
+                <button class="icon-btn" onclick="openModal('Status Gateway', 'Nexa API Gateway terhubung langsung. Siap digunakan 24 jam tanpa setting tambahan.')" title="Menu">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="ticker-bar">
+            <div class="ticker-track">
+                <span>ALIGHT MOTION PREMIUM</span> <span class="ticker-star">★</span>
+                <span>VIP PRO 1 TAHUN</span> <span class="ticker-star">★</span>
+                <span>BY XCHILMII IMPORTANTES</span> <span class="ticker-star">★</span>
+                <span>AKTIVASI INSTAN 24 JAM</span> <span class="ticker-star">★</span>
+                <span>ALIGHT MOTION PREMIUM</span> <span class="ticker-star">★</span>
+                <span>VIP PRO 1 TAHUN</span> <span class="ticker-star">★</span>
+                <span>BY XCHILMII IMPORTANTES</span> <span class="ticker-star">★</span>
+                <span>AKTIVASI INSTAN 24 JAM</span> <span class="ticker-star">★</span>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="status-live">
+                <span class="dot-pulse"></span>
+                <span>API GATEWAY 24/7 ONLINE</span>
+            </div>
+            <div style="color: #cbd5e1; font-weight: 600;">
+                Pengguna Aktif: <strong id="userCount" style="color: #fff;">1,428</strong>
+            </div>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card active" id="step1Card">
+                <div class="step-label">LANGKAH 1</div>
+                <div class="step-name">Email</div>
+            </div>
+            <div class="step-card" id="step2Card">
+                <div class="step-label">LANGKAH 2</div>
+                <div class="step-name">Link</div>
+            </div>
+            <div class="step-card" id="step3Card">
+                <div class="step-label">LANGKAH 3</div>
+                <div class="step-name">VIP Pro</div>
+            </div>
+        </div>
+
+        <!-- Card 1: Kirim Magic Link -->
+        <div class="glass-card">
+            <div class="card-header-box">
+                <div class="num-badge">1</div>
+                <div class="card-title">Kirim Magic Link</div>
+            </div>
+            <p class="card-desc">Link verifikasi akan dikirim langsung ke email akun Alight Motion.</p>
+
+            <div class="input-label">
+                <span class="pink-dot"></span> EMAIL TARGET
+            </div>
+            <div class="input-wrapper">
+                <span class="input-icon">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                    </svg>
+                </span>
+                <input type="email" id="emailInput" class="form-input" placeholder="target@gmail.com">
+            </div>
+
+            <button id="sendBtn" class="btn-primary" onclick="sendMagicLink()">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+                Kirim Magic Link
+            </button>
+        </div>
+
+        <!-- Card 2: Verifikasi & Jadi Premium -->
+        <div class="glass-card">
+            <div class="card-header-box">
+                <div class="num-badge">2</div>
+                <div class="card-title">Verifikasi & Jadi Premium</div>
+            </div>
+            <p class="card-desc">Tempel link dari email, lalu aktifkan lisensi VIP Pro.</p>
+
+            <div class="input-label">
+                <span class="pink-dot"></span> TEMPEL LINK DARI EMAIL
+            </div>
+            <div class="input-wrapper">
+                <span class="input-icon">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                    </svg>
+                </span>
+                <input type="text" id="linkInput" class="form-input" placeholder="https://alight-creative.firebaseapp.com/__/auth/links?...">
+                <button class="paste-btn" onclick="pasteClipboard()">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                    Tempel
+                </button>
+            </div>
+
+            <button id="verifyBtn" class="btn-secondary" onclick="verifyVip()">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>
+                </svg>
+                Verifikasi & Aktifkan VIP
+            </button>
+        </div>
+
+        <!-- Hasil Lisensi VIP -->
+        <div id="vipResultCard" class="vip-result-card">
+            <div style="font-size:13px;font-weight:800;color:#7ef2bd;">🎉 STATUS AKUN: VIP PRO 1 TAHUN AKTIF</div>
+            <div id="vipAccountInfo" style="font-size:12px;color:#cbd5e1;margin-top:4px;">Akun: -</div>
+        </div>
+
+        <!-- Terminal Log Window -->
+        <div class="terminal-card">
+            <div class="terminal-header">
+                <div style="display: flex; align-items: center;">
+                    <div class="mac-dots">
+                        <span class="mac-dot dot-red"></span>
+                        <span class="mac-dot dot-gray"></span>
+                        <span class="mac-dot dot-green"></span>
+                    </div>
+                    <span class="term-title">&gt;_ xchilmii_terminal.log</span>
+                </div>
+                <div class="term-actions">
+                    <button class="term-btn" onclick="copyLogs()" title="Salin Log">
+                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                    </button>
+                    <button class="term-btn" onclick="clearLogs()" title="Bersihkan Log">
+                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="terminal-body" id="terminalBody">
+                <div><span class="log-ok">[SYSTEM]</span> ALIGHT MOTION PREMIUM by xchilmii importantes v3.0</div>
+                <div><span class="log-pink">[API]</span> Nexa Gateway (/am/send & /am/verif) connected...</div>
+                <div><span class="log-ok">[READY]</span> Menunggu input email target...</div>
+            </div>
+        </div>
+    </div>
+
+    <button class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
+        </svg>
+    </button>
+
+    <nav class="bottom-nav">
+        <div class="nav-item" onclick="setActiveNav(this, 'Beranda')">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+            </svg>
+            <span>Beranda</span>
+        </div>
+        <div class="nav-item active" onclick="setActiveNav(this, 'Premium')">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/>
+            </svg>
+            <span>Premium</span>
+        </div>
+        <div class="nav-item" onclick="openModal('Panduan Aktivasi VIP', '1. Masukkan email target pada Langkah 1 lalu klik Kirim Magic Link.<br>2. Cek kotak masuk / spam email kamu dan salin link verifikasi dari Firebase/Alight Creative.<br>3. Tempel link pada Langkah 2 dan klik Verifikasi & Aktifkan VIP.')">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            </svg>
+            <span>Panduan</span>
+        </div>
+        <div class="nav-item" onclick="showToast('Rating ★★★★★ 4.9/5.0 (1,428 Pengguna)')">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            <span>Rating</span>
+        </div>
+        <div class="nav-item" onclick="openModal('Toko VIP Pro', 'Paket tersedia: VIP Pro 1 Tahun Unlimited Export, No Watermark, Full XML & Preset Access by xchilmii importantes.')">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            <span>Toko</span>
+        </div>
+        <div class="nav-item" onclick="setActiveNav(this, 'Menu')">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+            <span>Menu</span>
+        </div>
+    </nav>
+
+    <script>
+        function addLog(tag, type, msg) {
+            const term = document.getElementById('terminalBody');
+            const time = new Date().toLocaleTimeString('id-ID', { hour12: false });
+            const line = document.createElement('div');
+            line.innerHTML = `<span style="color:#64748b">[${time}]</span> <span class="${type}">[${tag}]</span> ${msg}`;
+            term.appendChild(line);
+            term.scrollTop = term.scrollHeight;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3200);
+        }
+
+        function openModal(title, html) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalContent').innerHTML = html;
+            document.getElementById('infoModal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('infoModal').classList.remove('show');
+        }
+
+        function setStep(step) {
+            ['step1Card', 'step2Card', 'step3Card'].forEach((id, idx) => {
+                document.getElementById(id).classList.toggle('active', idx + 1 === step);
+            });
+        }
+
+        async function sendMagicLink() {
+            const email = document.getElementById('emailInput').value.trim();
+            const btn = document.getElementById('sendBtn');
+            if (!email || !email.includes('@')) {
+                showToast('Masukkan email yang valid!');
+                addLog('ERROR', 'log-pink', 'Format email target tidak valid.');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.style.opacity = '0.7';
+            addLog('SEND', 'log-warn', `Mengirim Magic Link ke ${email}...`);
+
+            try {
+                const res = await fetch('/api/send-link', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                const data = await res.json();
+
+                if (!res.ok || !data.success) {
+                    addLog('ERROR', 'log-pink', data.message || 'Gagal mengirim Magic Link.');
+                    showToast(data.message || 'Gagal mengirim Magic Link!');
+                } else {
+                    localStorage.setItem('am_target_email', email);
+                    addLog('SUCCESS', 'log-ok', data.message);
+                    showToast('Magic Link terkirim! Cek inbox/spam email.');
+                    setStep(2);
+                    document.getElementById('verifyBtn').classList.add('ready');
+                }
+            } catch (err) {
+                addLog('ERROR', 'log-pink', 'Koneksi server terputus.');
+                showToast('Gagal terhubung ke server!');
+            } finally {
+                btn.disabled = false;
+                btn.style.opacity = '1';
+            }
+        }
+
+        async function pasteClipboard() {
+            try {
+                const text = await navigator.clipboard.readText();
+                document.getElementById('linkInput').value = text;
+                showToast('Link ditempel dari clipboard');
+                addLog('INPUT', 'log-ok', 'URL Magic Link ditempel.');
+            } catch {
+                showToast('Izinkan akses clipboard atau tempel manual');
+            }
+        }
+
+        async function verifyVip() {
+            const emailInputVal = document.getElementById('emailInput').value.trim();
+            const email = emailInputVal || localStorage.getItem('am_target_email') || '';
+            const link = document.getElementById('linkInput').value.trim();
+            const btn = document.getElementById('verifyBtn');
+
+            if (!email || !email.includes('@')) {
+                showToast('Isi Email Target pada Langkah 1 terlebih dahulu!');
+                addLog('ERROR', 'log-pink', 'Email target dibutuhkan untuk parameter verifikasi.');
+                return;
+            }
+
+            if (!link) {
+                showToast('Tempel link verifikasi dari email terlebih dahulu!');
+                addLog('ERROR', 'log-pink', 'Kolom link masih kosong.');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.style.opacity = '0.7';
+            addLog('VERIFY', 'log-warn', `Memverifikasi link untuk ${email}...`);
+
+            try {
+                const res = await fetch('/api/verify-vip', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, link })
+                });
+                const data = await res.json();
+
+                if (!res.ok || !data.success) {
+                    addLog('ERROR', 'log-pink', data.message || 'Verifikasi gagal.');
+                    showToast(data.message || 'Verifikasi gagal!');
+                    return;
+                }
+
+                setStep(3);
+                addLog('VIP-PRO', 'log-ok', data.message);
+                showToast('🎉 VIP PRO 1 TAHUN AKTIF!');
+
+                document.getElementById('vipAccountInfo').textContent = `Akun Terverifikasi: ${email}`;
+                document.getElementById('vipResultCard').classList.add('show');
+            } catch {
+                addLog('ERROR', 'log-pink', 'Gagal memverifikasi ke server.');
+                showToast('Gagal memverifikasi ke server!');
+            } finally {
+                btn.disabled = false;
+                btn.style.opacity = '1';
+            }
+        }
+
+        function copyLogs() {
+            const text = document.getElementById('terminalBody').innerText;
+            navigator.clipboard.writeText(text);
+            showToast('Log terminal disalin!');
+        }
+
+        function clearLogs() {
+            document.getElementById('terminalBody').innerHTML = '<div><span class="log-ok">[READY]</span> Terminal dibersihkan.</div>';
+        }
+
+        function setActiveNav(el, name) {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            el.classList.add('active');
+            showToast(`Menu ${name}`);
+        }
+
+        setInterval(async () => {
+            try {
+                const res = await fetch('/api/stats');
+                const data = await res.json();
+                if (data.users) {
+                    document.getElementById('userCount').textContent = data.users.toLocaleString('id-ID');
+                }
+            } catch {}
+        }, 5000);
+    </script>
+</body>
+</html>
